@@ -1,0 +1,40 @@
+{
+  "type": "page",
+  "title": "Booster pump 3",
+  "version": "1.0.0",
+  "state": { "initial": { "d": { "status": "waiting for the starter", "selector": "", "locked": false, "never": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "waterworks://booster/3", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "MILLBROOK WATERWORKS · BOOSTER PUMP 3",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{d.status}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{theme.color.primary}}" } },
+        { "type": "text", "text": "{{d.selector}}",
+          "style": { "fontSize": 18, "fontWeight": "bold", "color": "{{d.locked ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{d.never}}", "style": { "fontSize": 14, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Remote start",
+            "onTap": { "type": "tool", "tool": "ha.start", "params": {} } },
+          { "type": "button", "label": "Remote stop",
+            "onTap": { "type": "tool", "tool": "ha.stop", "params": {} } },
+          { "type": "button", "label": "Stand-in: selector to HAND",
+            "onTap": { "type": "tool", "tool": "ha.hand", "params": {} } },
+          { "type": "button", "label": "Stand-in: selector to OFF",
+            "onTap": { "type": "tool", "tool": "ha.off", "params": {} } },
+          { "type": "button", "label": "Stand-in: selector to AUTO",
+            "onTap": { "type": "tool", "tool": "ha.auto", "params": {} } }
+        ] },
+        { "type": "box", "width": 640,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "OFF refuses every remote start · HAND runs from the panel · AUTO follows remote commands and never starts by itself",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}
